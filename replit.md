@@ -33,10 +33,11 @@ lib/
 
 ## Recent Changes
 - 2025-10-23: Created Flutter project with full authentication system
-- 2025-10-23: Integrated Supabase authentication
+- 2025-10-23: Integrated Supabase authentication with flutter_dotenv for environment management
 - 2025-10-23: Built responsive UI for login, register, and home screens
-- 2025-10-23: Configured for web deployment with environment variables
-- 2025-10-23: Fixed Platform.environment issue for web builds
+- 2025-10-23: Implemented AuthGate for proper session management and navigation
+- 2025-10-23: Fixed registration flow to properly handle email confirmation requirements
+- 2025-10-23: Configured for web deployment with runtime environment variable loading
 
 ## Configuration
 
@@ -45,19 +46,17 @@ The app requires two Supabase credentials stored in Replit Secrets:
 - `SUPABASE_URL`: Your Supabase project URL
 - `SUPABASE_ANON_KEY`: Your Supabase anonymous key
 
-These are passed to the Flutter web build using `--dart-define` flags.
+These are automatically loaded from the `.env` file at runtime using flutter_dotenv.
 
 ### Building the App
-To rebuild the web app with updated credentials:
+To rebuild the web app:
 ```bash
 ./build.sh
 ```
 
 Or manually:
 ```bash
-flutter build web --release \
-  --dart-define=SUPABASE_URL="${SUPABASE_URL}" \
-  --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}"
+flutter build web --release
 ```
 
 ### Running the App
@@ -86,8 +85,11 @@ Ensure your Supabase project has:
 - First build takes 40-45 seconds to compile
 
 ## Development Notes
-- The app uses `String.fromEnvironment()` for web-compatible environment variable access
-- Authentication state is managed by Supabase's built-in session management
+- The app uses `flutter_dotenv` for runtime environment variable loading
+- Environment variables are loaded from the `.env` file which is automatically created from Replit Secrets
+- Authentication state is managed by Supabase's built-in session management with an AuthGate
+- Navigation is handled by AuthGate which responds to auth state changes
+- Registration checks for valid sessions and handles email confirmation properly
 - All screens follow Material Design 3 guidelines
 - Form validation ensures data integrity before API calls
 

@@ -40,4 +40,5 @@ externalPort = 3001
 
 [deployment]
 deploymentTarget = "autoscale"
-run = ["python", "-m", "http.server", "5000"]
+run = ["python", "-m", "http.server", "5000", "--directory", "build/web"]
+build = ["flutter", "build", "web", "--release"]
