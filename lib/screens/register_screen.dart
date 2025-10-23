@@ -39,18 +39,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
       );
 
       if (mounted) {
-        if (response.user != null) {
+        if (response.session != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Account created successfully! Please check your email to verify.'),
+              content: Text('Account created successfully!'),
+              backgroundColor: Colors.green,
+            ),
+          );
+          Navigator.of(context).pop();
+        } else if (response.user != null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Account created! Please check your email to verify before logging in.'),
               backgroundColor: Colors.green,
               duration: Duration(seconds: 5),
             ),
           );
-          
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (context) => const HomeScreen()),
-          );
+          Navigator.of(context).pop();
         }
       }
     } catch (e) {
